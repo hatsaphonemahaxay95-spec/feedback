@@ -215,7 +215,7 @@ form.addEventListener('submit',async e=>{
     if(!r.ok)throw new Error(r.status);
   }catch(err){send.disabled=false;say('ສົ່ງບໍ່ສຳເລັດ. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.',true);return}
   form.reset();send.disabled=false;say('');
-  show('formView',false);show('doneView',true);LS.set('fb_sent',1);window.scrollTo(0,0);
+  show('formView',false);show('doneView',true);window.scrollTo(0,0);
 });
 $('again').addEventListener('click',()=>{show('doneView',false);show('formView',true)});
 
@@ -319,8 +319,7 @@ $('lf').addEventListener('submit',async e=>{
 const route=()=>{
   const admin=location.hash==='#admin';
   show('formView',!admin);show('doneView',false);
-  if(!admin){show('login',false);show('results',false);
-    if(LS.get('fb_sent',0)){show('formView',false);show('doneView',true)}return}
+  if(!admin){show('login',false);show('results',false);try{localStorage.removeItem('fb_sent')}catch(e){}return}
   try{token=sessionStorage.getItem('fb_tok')}catch(e){}
   if(token){show('login',false);show('results',true);load().catch(()=>{})}else{show('results',false);show('login',true)}
 };
