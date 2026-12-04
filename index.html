@@ -10,37 +10,39 @@
 /* VOICE: formal, quiet, trustworthy — a sealed comment card for staff.
    IDEA: an official paper form with a seal; anonymity stated up front.
    PICTURE: the form itself, one calm column, three lined answer boxes.
-   COLOUR and TYPE: white paper, deep leaf green (organic co-op), one gold seal; Noto Serif Lao titles + Noto Sans Lao.
+   COLOUR and TYPE: white paper, deep red, one gold seal; Noto Serif Lao titles + Noto Sans Lao.
    LAYOUT: modest title, privacy note, form; owner-only results below. */
 :root{color-scheme:light dark;
---bg:light-dark(#f4f6f2,#101511);--paper:light-dark(#ffffff,#18201a);
---ink:light-dark(#18221b,#e8eee8);--mute:light-dark(#5b6a5f,#a3b2a7);
---line:light-dark(#d6ded7,#2c3a30);--green:light-dark(#1f6b3a,#5fc27f);
---greenbg:light-dark(#e6f2e9,#1b2e21);--gold:light-dark(#a8761b,#e0b45a);--err:light-dark(#a8261b,#ff8a7a)}
+--bg:light-dark(#f7f3f2,#140f10);--paper:light-dark(#ffffff,#1f1718);
+--ink:light-dark(#241819,#f1e8e8);--mute:light-dark(#6e5b5c,#b8a5a6);
+--line:light-dark(#e6d7d6,#3b2b2d);--accent:light-dark(#a3161f,#ff8a8a);--onaccent:light-dark(#ffffff,#1a0b0c);
+--accentbg:light-dark(#fbebea,#33191b);--gold:light-dark(#a8761b,#e0b45a);--err:light-dark(#c0261b,#ff9a7a);
+--ok:light-dark(#1f7a3e,#6fd08f);--blue:light-dark(#1747b5,#86aaff);--navy:light-dark(#0b2a66,#8fb0ff);--onnavy:light-dark(#ffffff,#0a1530)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans Lao",system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
-.sheet{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--green);border-radius:6px;padding:clamp(20px,4vw,44px)}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,14px)}
+.sheet{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:6px;padding:clamp(20px,4vw,44px)}
 header{display:flex;gap:18px;align-items:center}
 .seal{flex:none;width:64px;height:64px}
 h1{font:700 clamp(24px,4.2vw,34px)/1.3 "Noto Serif Lao",serif;margin:0;text-wrap:balance}
 .sub{color:var(--mute);margin:4px 0 0;font-size:16px}
-.note{margin:22px 0 6px;background:var(--greenbg);border-radius:6px;padding:14px 16px;font-size:16px}
-.note b{color:var(--green)}
+.note{margin:22px 0 6px;background:var(--accentbg);border-radius:6px;padding:14px 16px;font-size:16px}
+.note b{color:var(--accent)}
 .note ul{margin:6px 0 0;padding-left:20px}
 form{margin-top:18px}
 .q{margin-top:26px}
 .q label{display:block;font-weight:700;font-size:18px;margin-bottom:8px}
-.q label span{color:var(--green);margin-right:6px}
+.q label span{color:var(--blue);margin-right:6px}
 .q .hint{color:var(--mute);font-size:14px;margin:-4px 0 8px}
 textarea{width:100%;min-height:170px;resize:vertical;font:inherit;font-size:16px;color:var(--ink);
 background:var(--paper) repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px);background-attachment:local;
 line-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:6px}
-textarea:focus,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+textarea:focus,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
-button{font:inherit;font-weight:600;min-height:46px;padding:0 24px;border-radius:6px;border:0;cursor:pointer;background:var(--green);color:#fff}
-button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button{font:inherit;font-weight:600;min-height:46px;padding:0 24px;border-radius:6px;border:0;cursor:pointer;background:var(--accent);color:var(--onaccent)}
+#send{background:var(--navy);color:var(--onnavy)}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 button[disabled]{opacity:.55;cursor:wait}
 .msg{font-size:15px;color:var(--mute)}.msg.err{color:var(--err)}
 .done{text-align:center;padding:30px 0 10px}
@@ -55,36 +57,37 @@ button[disabled]{opacity:.55;cursor:wait}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
 .tile{border:1px solid var(--line);border-radius:6px;padding:14px}
-.tile b{display:block;font-size:clamp(26px,4vw,34px);line-height:1.1;color:var(--green);font-variant-numeric:tabular-nums}
+.tile b{display:block;font-size:clamp(26px,4vw,34px);line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
 .tile span{font-size:14px;color:var(--mute)}
 .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
-.track{height:14px;background:var(--greenbg);border-radius:7px;overflow:hidden}
-.track i{display:block;height:100%;background:var(--green);border-radius:7px}
+.track{height:14px;background:var(--accentbg);border-radius:7px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--accent);border-radius:7px}
 .track.g i{background:var(--gold)}
 .row .pct{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .row small{color:var(--mute)}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:10px 8px;white-space:pre-wrap;overflow-wrap:anywhere}
-th{font-weight:700;background:var(--greenbg)}
+th{font-weight:700;background:var(--accentbg)}
 td:first-child,th:first-child{white-space:nowrap;width:5.5em}
 td.empty{color:var(--mute)}
 .theme{margin-top:14px}
 .theme h4{margin:16px 0 4px;font-size:17px}
 .qt{color:var(--mute);font-size:14px;margin:2px 0 0 0}
 .verdict{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15em);gap:18px;align-items:center;margin-top:16px;border:2px solid var(--line);border-radius:8px;padding:18px}
-.verdict.pass{border-color:var(--green)}.verdict.fail{border-color:var(--err)}
+.verdict.pass{border-color:var(--ok)}.verdict.fail{border-color:var(--err)}
 .stamp{text-align:center;border:3px solid currentColor;border-radius:8px;padding:10px;font:700 clamp(26px,4vw,36px)/1.2 "Noto Serif Lao",serif}
-.pass .stamp{color:var(--green)}.fail .stamp{color:var(--err)}
+.pass .stamp{color:var(--ok)}.fail .stamp{color:var(--err)}
 .stamp small{display:block;font:400 14px/1.4 "Noto Sans Lao",sans-serif;color:var(--mute)}
 .split{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:10px 0 6px}
 .split i{display:block;height:100%}
 .lg{display:flex;flex-wrap:wrap;gap:14px;font-size:15px}.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--c)}
 .thr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;margin-top:10px}
 .thr input{width:5em;min-height:44px;font:inherit;font-size:16px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
-.ok{color:var(--green);font-weight:700}.no{color:var(--err);font-weight:700}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--err);font-weight:700}
 @media(max-width:700px){.verdict{grid-template-columns:minmax(0,1fr)}}
-.amsg{font-size:15px;color:var(--mute);margin:8px 0 0}
+.amsg{font-size:15px;color:var(--mute);margin:8px 0 0}.amsg.err{color:var(--err)}
+button.del{min-height:44px;padding:0 14px;background:transparent;color:var(--err);border:1px solid var(--err);white-space:nowrap}button.del.arm{background:var(--err);color:#fff}
 @media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) 5em}.row .track{grid-column:1/-1;order:3}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;white-space:pre-wrap}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700}.stack td:first-child{width:auto}}
 </style>
@@ -94,10 +97,10 @@ td.empty{color:var(--mute)}
 <main class="sheet">
   <header>
     <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
-      <circle cx="32" cy="32" r="30" fill="var(--greenbg)" stroke="var(--green)" stroke-width="2"/>
+      <circle cx="32" cy="32" r="30" fill="var(--accentbg)" stroke="var(--accent)" stroke-width="2"/>
       <circle cx="32" cy="32" r="23" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <rect x="21" y="29" width="22" height="17" rx="3" fill="var(--green)"/>
-      <path d="M25 29v-5a7 7 0 0 1 14 0v5" fill="none" stroke="var(--green)" stroke-width="3"/>
+      <rect x="21" y="29" width="22" height="17" rx="3" fill="var(--accent)"/>
+      <path d="M25 29v-5a7 7 0 0 1 14 0v5" fill="none" stroke="var(--accent)" stroke-width="3"/>
       <circle cx="32" cy="37" r="2.6" fill="var(--gold)"/>
     </svg>
     <div>
@@ -139,7 +142,7 @@ td.empty{color:var(--mute)}
   </section>
 
   <section id="doneView" class="done hide" aria-live="polite">
-    <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--greenbg)" stroke="var(--green)" stroke-width="2"/><path d="M22 37l10 10 18-22" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="var(--accentbg)" stroke="var(--accent)" stroke-width="2"/><path d="M22 37l10 10 18-22" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2>ຂອບໃຈສຳລັບຄຳຄິດເຫັນ</h2>
     <p class="sub">ຄຳຕອບຂອງທ່ານຖືກບັນທຶກແລ້ວ ໂດຍບໍ່ມີຊື່ຜູ້ຕອບ.</p>
     <p><button class="ghost" type="button" id="again">ຕອບອີກຄັ້ງ</button></p>
@@ -163,6 +166,7 @@ td.empty{color:var(--mute)}
     <div><h2>ຜົນການເກັບກຳຂໍ້ມູນ</h2><p class="sub">ສະແດງສະເພາະຜູ້ທີ່ login ດ້ວຍບັນຊີເຈົ້າຂອງ · ຜູ້ຕອບບໍ່ມີຊື່, ໃຊ້ເລກລຳດັບແທນ</p></div>
     <div class="bar"><button type="button" class="ghost" id="csv">ດາວໂຫຼດ Excel (CSV)</button><button type="button" class="ghost" id="copy">ສຳເນົາທັງໝົດ</button><button type="button" class="ghost" id="reload">ໂຫຼດໃໝ່</button><button type="button" class="ghost" id="logout">ອອກຈາກລະບົບ</button></div>
   </div>
+  <p class="amsg" id="amsg" role="status" aria-live="polite"></p>
   <div class="tiles" id="tiles"></div>
 
   <h3>ສັດສ່ວນ ຈຸດດີ / ຈຸດອ່ອນ / ຂໍ້ຄວນປັບປຸງ ແລະ ຜົນ ຜ່ານ ຫຼື ບໍ່ຜ່ານ</h3>
@@ -176,7 +180,7 @@ td.empty{color:var(--mute)}
 
 
   <h3>ຕາຕະລາງບັນທຶກຄຳຕອບຂອງແຕ່ລະຄົນ</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>ຜູ້ຕອບ</th><th>01 ຈຸດດີ</th><th>02 ຈຸດອ່ອນ</th><th>03 ຂໍ້ຄວນປັບປຸງ</th><th>% ຈຸດດີ / ຜົນ</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>ຜູ້ຕອບ</th><th>01 ຈຸດດີ</th><th>02 ຈຸດອ່ອນ</th><th>03 ຂໍ້ຄວນປັບປຸງ</th><th>% ຈຸດດີ / ຜົນ</th><th>ລຶບ</th></tr></thead><tbody id="tb"></tbody></table></div>
  </div>
 </section>
 
@@ -220,7 +224,7 @@ let rows=[],thr=Number(LS.get('fb_thr',50))||50,token=null;
 const lineCount=v=>has(v)?v.split(/\r?\n|;|(?:^|\s)(?:\d+[.)]|[-•*])\s+/).map(x=>x.trim()).filter(x=>x.length>1).length||1:0;
 const pts=(r,k)=>has(r[k])?lineCount(r[k]):0;
 const tally=list=>{const t={good:0,weak:0,improve:0};list.forEach(r=>keys.forEach(k=>t[k]+=pts(r,k)));t.all=t.good+t.weak+t.improve;return t};
-const COL={good:'var(--green)',weak:'var(--err)',improve:'var(--gold)'};
+const COL={good:'var(--ok)',weak:'var(--err)',improve:'var(--gold)'};
 const rowEl=(label,n,d,gold)=>{
   const r=el('div','row'),t=el('div','track'+(gold?' g':'')),i=el('i'),p=el('div','pct',pct(n,d)+'%');
   i.style.width=pct(n,d)+'%';t.append(i);p.append(el('small',null,' ('+n+'/'+d+')'));r.append(el('div',null,label),t,p);return r};
@@ -247,11 +251,29 @@ const render=()=>{
   keys.forEach((k,i)=>rate.append(rowEl('0'+(i+1)+' '+names[k],cnt(k),N)));
   rate.append(rowEl('ຕອບຄົບທັງ 3 ຫົວຂໍ້',rows.filter(r=>keys.every(k=>has(r[k]))).length,N,true));
   const tb=$('tb');tb.innerHTML='';
-  if(!N){const tr=el('tr'),td=el('td','empty','ຍັງບໍ່ມີຜູ້ຕອບ');td.colSpan=5;tr.append(td);tb.append(tr)}
+  if(!N){const tr=el('tr'),td=el('td','empty','ຍັງບໍ່ມີຜູ້ຕອບ');td.colSpan=6;tr.append(td);tb.append(tr)}
   rows.forEach((r,i)=>{const tr=el('tr');tr.append(el('td',null,'#'+(i+1)));
     keys.forEach(k=>tr.append(el('td',has(r[k])?null:'empty',has(r[k])?r[k]:'—')));
-    const x=tally([r]),g=pct(x.good,x.all),td=el('td',null,g+'% ');td.append(el('span',g>=thr?'ok':'no',g>=thr?'ຜ່ານ':'ບໍ່ຜ່ານ'));tr.append(td);tb.append(tr)});
+    const x=tally([r]),g=pct(x.good,x.all),td=el('td',null,g+'% ');td.append(el('span',g>=thr?'ok':'no',g>=thr?'ຜ່ານ':'ບໍ່ຜ່ານ'));tr.append(td);
+    const dt=el('td'),b=el('button','del','ລຶບ');b.type='button';b.setAttribute('aria-label','ລຶບຄຳຕອບ #'+(i+1));b.addEventListener('click',()=>delRow(r,b));dt.append(b);tr.append(dt);
+    [...tr.cells].forEach((c,j)=>c.dataset.l=HEAD[j]||'');tb.append(tr)});
   renderVerdict();
+};
+const HEAD=['ຜູ້ຕອບ','01 ຈຸດດີ','02 ຈຸດອ່ອນ','03 ຂໍ້ຄວນປັບປຸງ','% ຈຸດດີ / ຜົນ',''];
+const amsg=(t,err)=>{const m=$('amsg');m.textContent=t;m.className='amsg'+(err?' err':'')};
+const delRow=async(r,b)=>{
+  if(!b.dataset.arm){b.dataset.arm='1';b.textContent='ກົດອີກຄັ້ງເພື່ອລຶບ';b.classList.add('arm');
+    setTimeout(()=>{if(b.isConnected&&b.dataset.arm&&!b.disabled){delete b.dataset.arm;b.textContent='ລຶບ';b.classList.remove('arm')}},4000);return}
+  b.disabled=true;b.textContent='ກຳລັງລຶບ...';
+  try{
+    const res=await fetch(SUPABASE_URL+'/rest/v1/responses?r=eq.'+encodeURIComponent(r.r),{method:'DELETE',
+      headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+token,'Prefer':'return=representation'}});
+    if(res.status===401){logout();$('lmsg2').textContent='ໝົດເວລາ, ກະລຸນາເຂົ້າໃໝ່';return}
+    if(!res.ok)throw new Error(res.status);
+    const d=await res.json();
+    if(!Array.isArray(d)||!d.length){amsg('ລຶບບໍ່ໄດ້: ບັນຊີນີ້ຍັງບໍ່ມີສິດລຶບ (ຕ້ອງແລ່ນ SQL ເພີ່ມສິດລຶບໃນ Supabase)',true);delete b.dataset.arm;b.disabled=false;b.textContent='ລຶບ';b.classList.remove('arm');return}
+    rows=rows.filter(x=>x.r!==r.r);render();amsg('ລຶບຄຳຕອບແລ້ວ');
+  }catch(e){amsg('ລຶບບໍ່ສຳເລັດ. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່.',true);delete b.dataset.arm;b.disabled=false;b.textContent='ລຶບ';b.classList.remove('arm')}
 };
 const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 const buildCsv=()=>{
